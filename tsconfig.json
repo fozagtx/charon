@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "strict": true, "esModuleInterop": true, "skipLibCheck": true,
+    "outDir": "dist", "rootDir": ".", "declaration": false, "sourceMap": false,
+    "noUncheckedIndexedAccess": false, "resolveJsonModule": true
+  },
+  "include": ["src/**/*.ts", "baselines/**/*.ts", "benchmarks/**/*.ts", "test/**/*.ts"]
+}

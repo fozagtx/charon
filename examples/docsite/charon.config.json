@@ -1,0 +1,8 @@
+{
+  "build": "node scripts/build.mjs",
+  "typecheck": null,
+  "test": { "cmd": "node --test --test-reporter=tap test/", "format": "tap" },
+  "probes": ["probes/*.probe.mjs"],
+  "codemod": null,
+  "sandbox": { "image": "node:22-slim" }
+}

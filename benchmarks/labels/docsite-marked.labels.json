@@ -1,0 +1,5 @@
+{
+  "status": "UNLABELLED",
+  "note": "Labels follow the PRD protocol (probe output must differ; record user lines, library lines, kind, documented status, loud/silent) and are stored apart from model input. Not yet labelled: this needs a human pass over the lib_diff. Candidate observation measured on the host, outside the Charon pipeline, with the app's own characterization probe (probes/render.probe.mjs): after `npm install marked@9.1.6` the 5 existing tests still pass (5/5) while 2 of 7 probe keys differ (page.html, page.toc-links-resolve): heading id attributes are no longer emitted. Planted cases: none (this is a real upgrade).",
+  "labels": []
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/subq-savant-1.4-free",
+  "mcp": {
+    "charon": {
+      "type": "local",
+      "command": ["node", "./dist/src/mcp/server.js"],
+      "enabled": true,
+      "environment": { "SAVANT_BACKEND": "opencode" }
+    }
+  }
+}

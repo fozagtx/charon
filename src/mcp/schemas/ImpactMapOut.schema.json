@@ -1,0 +1,234 @@
+{
+  "$id": "ImpactMapOut",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "risks"
+  ],
+  "properties": {
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "risk_id",
+          "delta_ids",
+          "user_refs",
+          "library_refs",
+          "behavior_before",
+          "behavior_after",
+          "observability",
+          "confidence"
+        ],
+        "properties": {
+          "risk_id": {
+            "type": "string"
+          },
+          "delta_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "user_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "corpus",
+                "path",
+                "start_line",
+                "end_line",
+                "quote"
+              ],
+              "properties": {
+                "corpus": {
+                  "enum": [
+                    "user_repo",
+                    "lib_old",
+                    "lib_new",
+                    "lib_diff",
+                    "lib_docs",
+                    "dep_internals",
+                    "test_output"
+                  ]
+                },
+                "version": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "start_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "symbol": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "library_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "corpus",
+                "path",
+                "start_line",
+                "end_line",
+                "quote"
+              ],
+              "properties": {
+                "corpus": {
+                  "enum": [
+                    "user_repo",
+                    "lib_old",
+                    "lib_new",
+                    "lib_diff",
+                    "lib_docs",
+                    "dep_internals",
+                    "test_output"
+                  ]
+                },
+                "version": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "start_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "symbol": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "consumer_refs": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "corpus",
+                "path",
+                "start_line",
+                "end_line",
+                "quote"
+              ],
+              "properties": {
+                "corpus": {
+                  "enum": [
+                    "user_repo",
+                    "lib_old",
+                    "lib_new",
+                    "lib_diff",
+                    "lib_docs",
+                    "dep_internals",
+                    "test_output"
+                  ]
+                },
+                "version": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "start_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "symbol": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "behavior_before": {
+            "type": "string"
+          },
+          "behavior_after": {
+            "type": "string"
+          },
+          "observability": {
+            "enum": [
+              "build_failure",
+              "type_error",
+              "test_failure",
+              "silent"
+            ]
+          },
+          "caught_by_existing_tests": {
+            "type": "boolean"
+          },
+          "proposed_fix": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "unaffected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "line",
+          "reason"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

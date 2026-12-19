@@ -1,0 +1,207 @@
+{
+  "$id": "PatchProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "patch_id",
+    "risk_ids",
+    "diff",
+    "rationale",
+    "user_refs",
+    "library_refs"
+  ],
+  "properties": {
+    "patch_id": {
+      "type": "string"
+    },
+    "risk_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "diff": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "user_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "corpus",
+          "path",
+          "start_line",
+          "end_line",
+          "quote"
+        ],
+        "properties": {
+          "corpus": {
+            "enum": [
+              "user_repo",
+              "lib_old",
+              "lib_new",
+              "lib_diff",
+              "lib_docs",
+              "dep_internals",
+              "test_output"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "library_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "corpus",
+          "path",
+          "start_line",
+          "end_line",
+          "quote"
+        ],
+        "properties": {
+          "corpus": {
+            "enum": [
+              "user_repo",
+              "lib_old",
+              "lib_new",
+              "lib_diff",
+              "lib_docs",
+              "dep_internals",
+              "test_output"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "consumer_refs": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "corpus",
+          "path",
+          "start_line",
+          "end_line",
+          "quote"
+        ],
+        "properties": {
+          "corpus": {
+            "enum": [
+              "user_repo",
+              "lib_old",
+              "lib_new",
+              "lib_diff",
+              "lib_docs",
+              "dep_internals",
+              "test_output"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "extra_file_justification": {
+      "type": "string"
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "content"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "target_probe_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "$id": "BehaviorDelta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "delta_id",
+    "kind",
+    "title",
+    "description",
+    "documented",
+    "library_refs",
+    "symbols"
+  ],
+  "properties": {
+    "delta_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "default_change",
+        "semantic_change",
+        "ordering",
+        "coercion",
+        "serialization",
+        "lifecycle",
+        "error_behavior",
+        "signature",
+        "removal",
+        "rename",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "documented": {
+      "type": "boolean"
+    },
+    "doc_refs": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "corpus",
+          "path",
+          "start_line",
+          "end_line",
+          "quote"
+        ],
+        "properties": {
+          "corpus": {
+            "enum": [
+              "user_repo",
+              "lib_old",
+              "lib_new",
+              "lib_diff",
+              "lib_docs",
+              "dep_internals",
+              "test_output"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "library_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "corpus",
+          "path",
+          "start_line",
+          "end_line",
+          "quote"
+        ],
+        "properties": {
+          "corpus": {
+            "enum": [
+              "user_repo",
+              "lib_old",
+              "lib_new",
+              "lib_diff",
+              "lib_docs",
+              "dep_internals",
+              "test_output"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

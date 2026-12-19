@@ -1,0 +1,46 @@
+{
+  "$id": "EvidenceRef",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "corpus",
+    "path",
+    "start_line",
+    "end_line",
+    "quote"
+  ],
+  "properties": {
+    "corpus": {
+      "enum": [
+        "user_repo",
+        "lib_old",
+        "lib_new",
+        "lib_diff",
+        "lib_docs",
+        "dep_internals",
+        "test_output"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "start_line": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "end_line": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "symbol": {
+      "type": "string"
+    }
+  }
+}

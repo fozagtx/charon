@@ -1,0 +1,9 @@
+{
+  "name": "docsite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small documentation-page renderer pinned to marked 4.3.0 (migration target: marked 9.1.6).",
+  "scripts": { "test": "node --test test/" },
+  "dependencies": { "marked": "4.3.0" }
+}
