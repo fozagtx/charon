@@ -70,7 +70,8 @@ async function main() {
     const stop = typeof flags['stop-after'] === 'string' ? (String(flags['stop-after']).toUpperCase() as State) : undefined;
     try {
       const r = await runPipeline(resolve(app), { lib, from, to, mode: cmd, windowTokens: typeof flags.window === 'string' ? Number(flags.window) : undefined, skipBaseline: !!flags['skip-baseline'], stopAfter: stop });
-      console.log(`run: ${r.run.runDir}\nstate: ${r.run.state}`);
+      const stoppedEarly = stop && r.run.state === 'ABORTED' && !r.refused && !r.blocked;
+      console.log(`run: ${r.run.runDir}\nstate: ${stoppedEarly ? `stopped after ${stop} (requested)` : r.run.state}`);
       if (r.refused) { console.error(`REFUSED: ${r.refused}`); process.exit(3); }
       if (r.blocked) { console.error(`BLOCKED: ${r.blocked}`); process.exit(4); }
       if (r.run.pack) console.log(`packed: mode=${r.run.pack.mode} tokens=${r.run.pack.total_tokens} (${r.run.pack.token_count_kind}) exclusions=${r.run.pack.exclusions.length}`);

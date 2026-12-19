@@ -10,6 +10,11 @@ charon is an MCP server that finds the behaviour changes a dependency upgrade br
 
 Every risk must cite matching lines in both your code and the library. Citations that do not match are rejected, and every step is written to a hash-chained ledger.
 
+<p align="center">
+  <img src="assets/analyze.gif" alt="charon packing the marked 4.3.0 to 9.1.6 upgrade into one request and verifying the ledger" width="900">
+  <br><sub>Packing a real marked upgrade into one request and verifying the ledger.</sub>
+</p>
+
 ## Use as an MCP server
 
 charon runs on macOS and Linux with Node 20 or later. Patch verification runs in Docker. The model is SubQ Savant through [OpenCode](https://opencode.ai), which serves `opencode/subq-savant-1.4-free` without an API key.
